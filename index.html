@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>錯題整理器</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #f4f4f4;
+        text-align: center;
+    }
+    h1 {
+        color: #333;
+    }
+    input, select, button {
+        margin: 5px;
+        padding: 8px;
+    }
+    .item {
+        background: white;
+        margin: 10px auto;
+        padding: 10px;
+        width: 300px;
+        border-radius: 10px;
+        box-shadow: 0 0 5px gray;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>錯題整理器</h1>
+
+<input type="text" id="question" placeholder="輸入錯題">
+<select id="category">
+    <option>數學</option>
+    <option>英文</option>
+    <option>其他</option>
+</select>
+<button onclick="addItem()">新增</button>
+
+<div id="list"></div>
+
+<script>
+let data = [];
+
+function addItem() {
+    let q = document.getElementById("question").value;
+    let c = document.getElementById("category").value;
+
+    if(q === "") return;
+
+    data.push({text: q, category: c, done: false});
+    document.getElementById("question").value = "";
+    show();
+}
+
+function show() {
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    data.forEach((item, index) => {
+        list.innerHTML += `
+        <div class="item">
+            <p>${item.text}</p>
+            <small>${item.category}</small><br>
+            <button onclick="mark(${index})">已複習</button>
+            <button onclick="del(${index})">刪除</button>
+        </div>
+        `;
+    });
+}
+
+function del(i) {
+    data.splice(i,1);
+    show();
+}
+
+function mark(i) {
+    data[i].done = true;
+    alert("已標記為複習完成！");
+}
+</script>
+
+</body>
+</html>
